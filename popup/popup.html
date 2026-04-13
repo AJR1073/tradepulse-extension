@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TradePulse</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <div class="popup-header">
+      <div class="popup-logo">
+        <span class="popup-logo-icon">⚡</span>
+        <span class="popup-logo-text">TradePulse</span>
+      </div>
+      <span class="popup-version">v1.0</span>
+    </div>
+
+    <!-- No Keys Warning -->
+    <div class="popup-alert" id="popup-no-keys" style="display:none">
+      <div class="popup-alert-icon">🔑</div>
+      <div class="popup-alert-text">API keys required</div>
+      <button class="popup-alert-btn" id="btn-open-settings">Setup Keys</button>
+    </div>
+
+    <!-- Active Signal -->
+    <div class="popup-signal-area" id="popup-signal-area">
+      <div class="popup-ticker" id="popup-ticker">No ticker detected</div>
+      <div class="popup-price-row">
+        <span class="popup-price" id="popup-price">—</span>
+        <span class="popup-change" id="popup-change">—</span>
+      </div>
+      <div class="popup-signal-badge" id="popup-badge">
+        <span class="popup-signal-label" id="popup-signal-label">—</span>
+        <span class="popup-signal-conf" id="popup-signal-conf">— confidence</span>
+      </div>
+    </div>
+
+    <!-- Indicator Summary -->
+    <div class="popup-indicators" id="popup-indicators">
+      <div class="popup-ind-row">
+        <span class="popup-ind-icon" id="ind-rsi-icon">◆</span>
+        <span class="popup-ind-name">RSI</span>
+        <span class="popup-ind-val" id="ind-rsi-val">—</span>
+      </div>
+      <div class="popup-ind-row">
+        <span class="popup-ind-icon" id="ind-macd-icon">◆</span>
+        <span class="popup-ind-name">MACD</span>
+        <span class="popup-ind-val" id="ind-macd-val">—</span>
+      </div>
+      <div class="popup-ind-row">
+        <span class="popup-ind-icon" id="ind-vwap-icon">◆</span>
+        <span class="popup-ind-name">VWAP</span>
+        <span class="popup-ind-val" id="ind-vwap-val">—</span>
+      </div>
+      <div class="popup-ind-row">
+        <span class="popup-ind-icon" id="ind-ema-icon">◆</span>
+        <span class="popup-ind-name">EMA 9/21</span>
+        <span class="popup-ind-val" id="ind-ema-val">—</span>
+      </div>
+      <div class="popup-ind-row">
+        <span class="popup-ind-icon" id="ind-sma-icon">◆</span>
+        <span class="popup-ind-name">SMA 50/200</span>
+        <span class="popup-ind-val" id="ind-sma-val">—</span>
+      </div>
+      <div class="popup-ind-row">
+        <span class="popup-ind-icon" id="ind-vol-icon">◆</span>
+        <span class="popup-ind-name">Volume</span>
+        <span class="popup-ind-val" id="ind-vol-val">—</span>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="popup-actions">
+      <button class="popup-btn popup-btn-refresh" id="btn-refresh">↻ Refresh</button>
+      <button class="popup-btn popup-btn-settings" id="btn-settings">⚙ Settings</button>
+    </div>
+
+    <!-- Footer -->
+    <div class="popup-footer">
+      <span id="popup-updated">—</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

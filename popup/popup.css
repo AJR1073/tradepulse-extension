@@ -1,0 +1,272 @@
+/* ============================================
+   TradePulse — Popup Styles
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 340px;
+  min-height: 200px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0d0f17;
+  color: #e8eaed;
+  overflow-x: hidden;
+}
+
+.popup-container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Header ──────────────────────────────── */
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, rgba(124, 77, 255, 0.15), rgba(17, 19, 28, 0.95));
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.popup-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.popup-logo-icon {
+  font-size: 20px;
+  filter: drop-shadow(0 0 6px rgba(124, 77, 255, 0.5));
+}
+
+.popup-logo-text {
+  font-size: 16px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #7c4dff, #b388ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.popup-version {
+  font-size: 10px;
+  color: #5f6368;
+  background: rgba(255,255,255,0.05);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* ─── Alert ───────────────────────────────── */
+
+.popup-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px;
+  padding: 10px 14px;
+  background: rgba(255, 183, 77, 0.1);
+  border: 1px solid rgba(255, 183, 77, 0.2);
+  border-radius: 10px;
+}
+
+.popup-alert-icon { font-size: 18px; }
+
+.popup-alert-text {
+  flex: 1;
+  font-size: 12px;
+  color: #ffb74d;
+  font-weight: 500;
+}
+
+.popup-alert-btn {
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  border: none;
+  background: #7c4dff;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.popup-alert-btn:hover {
+  background: #651fff;
+}
+
+/* ─── Signal Area ─────────────────────────── */
+
+.popup-signal-area {
+  text-align: center;
+  padding: 16px;
+}
+
+.popup-ticker {
+  font-size: 11px;
+  color: #9aa0a6;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.popup-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.popup-price {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.popup-change {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.popup-change.up { color: #00e676; }
+.popup-change.down { color: #ff5252; }
+
+.popup-signal-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 32px;
+  border-radius: 12px;
+  background: rgba(30, 33, 48, 0.85);
+  transition: all 0.3s;
+}
+
+.popup-signal-badge.strong-buy {
+  background: rgba(0, 230, 118, 0.12);
+  box-shadow: 0 0 16px rgba(0, 230, 118, 0.1);
+}
+
+.popup-signal-badge.buy { background: rgba(0, 230, 118, 0.08); }
+.popup-signal-badge.neutral { background: rgba(255, 183, 77, 0.1); }
+.popup-signal-badge.sell { background: rgba(255, 82, 82, 0.08); }
+.popup-signal-badge.strong-sell {
+  background: rgba(255, 82, 82, 0.12);
+  box-shadow: 0 0 16px rgba(255, 82, 82, 0.1);
+}
+
+.popup-signal-label {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.strong-buy .popup-signal-label { color: #00e676; }
+.buy .popup-signal-label { color: #69f0ae; }
+.neutral .popup-signal-label { color: #ffb74d; }
+.sell .popup-signal-label { color: #ff5252; }
+.strong-sell .popup-signal-label { color: #d50000; }
+
+.popup-signal-conf {
+  font-size: 11px;
+  color: #9aa0a6;
+  margin-top: 4px;
+}
+
+/* ─── Indicators ──────────────────────────── */
+
+.popup-indicators {
+  padding: 4px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.popup-ind-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: rgba(30, 33, 48, 0.6);
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.popup-ind-row:hover {
+  background: rgba(40, 44, 64, 0.8);
+}
+
+.popup-ind-icon {
+  font-size: 10px;
+  width: 16px;
+  text-align: center;
+}
+
+.popup-ind-icon.bullish { color: #00e676; }
+.popup-ind-icon.neutral { color: #ffb74d; }
+.popup-ind-icon.bearish { color: #ff5252; }
+
+.popup-ind-name {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.popup-ind-val {
+  font-size: 11px;
+  color: #9aa0a6;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Actions ─────────────────────────────── */
+
+.popup-actions {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+.popup-btn {
+  flex: 1;
+  padding: 9px 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.popup-btn-refresh {
+  background: #7c4dff;
+  color: #fff;
+}
+
+.popup-btn-refresh:hover {
+  background: #651fff;
+  box-shadow: 0 4px 12px rgba(124, 77, 255, 0.3);
+}
+
+.popup-btn-settings {
+  background: rgba(255,255,255,0.06);
+  color: #9aa0a6;
+}
+
+.popup-btn-settings:hover {
+  background: rgba(255,255,255,0.1);
+  color: #e8eaed;
+}
+
+/* ─── Footer ──────────────────────────────── */
+
+.popup-footer {
+  text-align: center;
+  padding: 8px;
+  font-size: 10px;
+  color: #5f6368;
+}

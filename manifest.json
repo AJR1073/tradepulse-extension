@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "TradePulse — Smart Trading Signals",
+  "version": "1.0.0",
+  "description": "Real-time buy/sell signals, technical indicator confluence, and trend analysis overlaid directly on TradingView charts.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.tradingview.com/*",
+    "https://api.twelvedata.com/*",
+    "https://finnhub.io/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.tradingview.com/*"],
+      "js": ["lib/utils.js", "lib/signals.js", "content.js"],
+      "css": ["panel/panel.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_page": "settings/settings.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["panel/panel.css", "icons/*"],
+      "matches": ["https://www.tradingview.com/*"]
+    }
+  ]
+}

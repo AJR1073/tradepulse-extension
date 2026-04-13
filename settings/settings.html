@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TradePulse — Settings</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="settings-container">
+    <!-- Header -->
+    <div class="settings-header">
+      <div class="settings-logo">
+        <span class="settings-logo-icon">⚡</span>
+        <h1 class="settings-logo-text">TradePulse Settings</h1>
+      </div>
+      <p class="settings-subtitle">Configure your API keys and preferences</p>
+    </div>
+
+    <!-- API Keys Section -->
+    <div class="settings-card">
+      <div class="card-header">
+        <h2>🔑 API Keys</h2>
+        <span class="card-badge" id="keys-status">Not configured</span>
+      </div>
+
+      <div class="form-group">
+        <label for="twelve-data-key">
+          Twelve Data API Key
+          <span class="label-required">Required</span>
+        </label>
+        <div class="input-wrapper">
+          <input type="password" id="twelve-data-key" placeholder="Enter your Twelve Data API key" autocomplete="off">
+          <button class="btn-toggle-vis" data-target="twelve-data-key" title="Show/hide">👁</button>
+        </div>
+        <div class="form-help">
+          Get your free key at <a href="https://twelvedata.com/apikey" target="_blank">twelvedata.com</a>
+          — 800 requests/day free tier
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="finnhub-key">
+          Finnhub API Key
+          <span class="label-optional">Optional</span>
+        </label>
+        <div class="input-wrapper">
+          <input type="password" id="finnhub-key" placeholder="Enter your Finnhub API key" autocomplete="off">
+          <button class="btn-toggle-vis" data-target="finnhub-key" title="Show/hide">👁</button>
+        </div>
+        <div class="form-help">
+          Get your free key at <a href="https://finnhub.io/register" target="_blank">finnhub.io</a>
+          — 60 requests/min free tier
+        </div>
+      </div>
+    </div>
+
+    <!-- Pro License Section -->
+    <div class="settings-card license-card">
+      <div class="card-header">
+        <h2>⚡ TradePulse Pro</h2>
+        <span class="card-badge" id="tier-badge">Free Tier</span>
+      </div>
+
+      <div class="license-status" id="license-status">
+        <div class="usage-meter">
+          <div class="usage-bar">
+            <div class="usage-fill" id="usage-fill" style="width: 0%"></div>
+          </div>
+          <div class="usage-label" id="usage-label">0 / 20 refreshes today</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="license-key">
+          License Key
+          <span class="label-optional">Pro</span>
+        </label>
+        <div class="input-wrapper">
+          <input type="password" id="license-key" placeholder="tp_pro_XXXXXXXX" autocomplete="off">
+          <button class="btn-toggle-vis" data-target="license-key" title="Show/hide">👁</button>
+        </div>
+        <div class="form-help">
+          Enter your Pro license key to unlock unlimited features.
+        </div>
+      </div>
+
+      <div class="license-actions">
+        <button class="btn-activate" id="btn-activate">🔓 Activate License</button>
+        <div class="license-divider">or</div>
+        <a href="https://buy.stripe.com/28EdR8aE3gVy85T32ifnO05" target="_blank" class="btn-upgrade" id="btn-upgrade">
+          🚀 Upgrade to Pro — $15/mo
+        </a>
+      </div>
+
+      <div class="pro-features">
+        <div class="pro-feature">✓ Unlimited signal refreshes</div>
+        <div class="pro-feature">✓ All timeframes (1m, 5m, 15m, 1H, 4H, 1D)</div>
+        <div class="pro-feature">✓ RSI/MACD/Score alerts</div>
+        <div class="pro-feature">✓ Signal accuracy tracking</div>
+        <div class="pro-feature">✓ Priority support</div>
+      </div>
+    </div>
+
+    <!-- Preferences Section -->
+    <div class="settings-card">
+      <div class="card-header">
+        <h2>⚙️ Preferences</h2>
+      </div>
+
+      <div class="form-group">
+        <label for="default-interval">Default Timeframe</label>
+        <select id="default-interval">
+          <option value="1min">1 Minute</option>
+          <option value="5min" selected>5 Minutes</option>
+          <option value="15min">15 Minutes</option>
+          <option value="1h">1 Hour</option>
+          <option value="4h">4 Hours</option>
+          <option value="1day">1 Day</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="refresh-rate">Auto-Refresh Rate</label>
+        <select id="refresh-rate">
+          <option value="30">Every 30 seconds</option>
+          <option value="60" selected>Every 1 minute</option>
+          <option value="120">Every 2 minutes</option>
+          <option value="300">Every 5 minutes</option>
+          <option value="0">Manual only</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="show-notifications" checked>
+          <span class="checkbox-custom"></span>
+          Enable signal alerts
+        </label>
+      </div>
+
+      <div class="alert-thresholds" id="alert-thresholds">
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="alert-rsi-oversold" checked>
+            <span class="checkbox-custom"></span>
+            RSI Oversold (below
+            <input type="number" id="rsi-oversold-val" value="30" min="10" max="50" class="inline-input">)
+          </label>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="alert-rsi-overbought" checked>
+            <span class="checkbox-custom"></span>
+            RSI Overbought (above
+            <input type="number" id="rsi-overbought-val" value="70" min="50" max="90" class="inline-input">)
+          </label>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="alert-strong-signal" checked>
+            <span class="checkbox-custom"></span>
+            Strong Buy/Sell signal (score ≥
+            <input type="number" id="signal-threshold-val" value="6" min="3" max="10" class="inline-input">)
+          </label>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="alert-signal-change">
+            <span class="checkbox-custom"></span>
+            Signal direction change (e.g. BUY → SELL)
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="auto-detect" checked>
+          <span class="checkbox-custom"></span>
+          Auto-detect ticker from TradingView
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="panel-visible" checked>
+          <span class="checkbox-custom"></span>
+          Show panel overlay on TradingView
+        </label>
+      </div>
+    </div>
+
+    <!-- Indicator Weights -->
+    <div class="settings-card">
+      <div class="card-header">
+        <h2>📊 Indicator Weights</h2>
+        <button class="btn-reset" id="btn-reset-weights">Reset</button>
+      </div>
+
+      <div class="weight-group">
+        <div class="weight-row">
+          <span class="weight-name">RSI (14)</span>
+          <input type="range" min="0" max="100" value="18" class="weight-slider" id="weight-rsi">
+          <span class="weight-value" id="weight-rsi-val">18%</span>
+        </div>
+        <div class="weight-row">
+          <span class="weight-name">MACD</span>
+          <input type="range" min="0" max="100" value="22" class="weight-slider" id="weight-macd">
+          <span class="weight-value" id="weight-macd-val">22%</span>
+        </div>
+        <div class="weight-row">
+          <span class="weight-name">VWAP</span>
+          <input type="range" min="0" max="100" value="15" class="weight-slider" id="weight-vwap">
+          <span class="weight-value" id="weight-vwap-val">15%</span>
+        </div>
+        <div class="weight-row">
+          <span class="weight-name">EMA Cross (9/21)</span>
+          <input type="range" min="0" max="100" value="18" class="weight-slider" id="weight-ema">
+          <span class="weight-value" id="weight-ema-val">18%</span>
+        </div>
+        <div class="weight-row">
+          <span class="weight-name">SMA Trend (50/200)</span>
+          <input type="range" min="0" max="100" value="15" class="weight-slider" id="weight-sma">
+          <span class="weight-value" id="weight-sma-val">15%</span>
+        </div>
+        <div class="weight-row">
+          <span class="weight-name">Volume</span>
+          <input type="range" min="0" max="100" value="12" class="weight-slider" id="weight-vol">
+          <span class="weight-value" id="weight-vol-val">12%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="settings-actions">
+      <button class="btn-primary" id="btn-save">
+        <span class="btn-icon">💾</span> Save Settings
+      </button>
+      <div class="save-status" id="save-status"></div>
+    </div>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>
